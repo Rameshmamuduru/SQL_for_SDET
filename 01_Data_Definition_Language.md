@@ -188,6 +188,7 @@ DESC Employees;
 10.	Constraints - 	PRIMARY KEY, FOREIGN KEY, UNIQUE, etc.
 
 ```SQL
+
 -- Rename Table
 RENAME TABLE old_table_name TO new_table_name;
 
