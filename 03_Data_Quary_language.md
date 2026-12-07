@@ -1,6 +1,6 @@
 ## Data Quary Launguage:
 
-### Using WHERE Condition
+### 1. Using WHERE Condition
 ```SQL
 SELECT column_name
 FROM table_name
@@ -25,7 +25,7 @@ Operator  | 	Meaning
 <=	      |  Less than or equal to
 ```
 
-### Using Distinct KeyWords
+### 2. Using Distinct KeyWords
 ```SQL
 SELECT DISTINCT Department, Gender
 FROM Employees;
@@ -38,7 +38,7 @@ SELECT DISTINCT Department
 FROM Employees;
 ```
 
-### Using OrderBy
+### 3. Using OrderBy
 ORDER BY is used to sort records in ascending or descending order based on one or more columns.
 
 **Syntax**
@@ -75,9 +75,45 @@ WHERE Department = 'Testing'
 ORDER BY Salary DESC;
 ```
 
+### 4. Using LIMIT
+
+```SQL
+SELECT *
+FROM Employees
+LIMIT 5;
+
+SELECT *
+FROM Employees
+ORDER BY Salary DESC
+LIMIT 3;
+
+SELECT *
+FROM Employees
+WHERE Department = 'Testing'
+ORDER BY Salary DESC
+LIMIT 2;
+```
+
+### 5. Using OFFSET
+OFFSET is used to skip a specified number of records before returning the remaining records.
+- It is commonly used with LIMIT for pagination.
+
+```SQL
+SELECT *
+FROM Employees
+LIMIT 5 OFFSET 2;
+```
+- OFFSET 2 skips the first 2 records.
+- LIMIT 5 retrieves the next 5 records.
 
 
-
+```SQL
+SELECT *
+FROM Employees
+LIMIT 2, 5;
+```
+- First value 2 = OFFSET (records to skip).
+- Second value 5 = LIMIT (records to retrieve).
 
 
 
