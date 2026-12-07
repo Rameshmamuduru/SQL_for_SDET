@@ -104,8 +104,10 @@ CREATE table table1(sid INT, sname VARCHAR(100), age INT);
 show tables;
 
 desc table1
- 
 ```
+
+
+
 5.	Modify table structure - 	ALTER TABLE
 
 ```SQL
