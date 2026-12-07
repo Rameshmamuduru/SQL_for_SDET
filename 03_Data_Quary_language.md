@@ -114,7 +114,127 @@ LIMIT 2, 5;
 ```
 - First value 2 = OFFSET (records to skip).
 - Second value 5 = LIMIT (records to retrieve).
+  
+### 6. Aliases (AS)
+An Alias is a temporary name given to a column or table in a SQL query.
 
+**There are two types:**
+
+1. Column Alias
+```SQL
+SELECT column_name AS alias_name
+FROM table_name;
+
+SELECT EmployeeName Name,
+       Salary MonthlySalary
+FROM Employees;
+
+```
+3. Table Alias
+```sql
+SELECT E.EmployeeName,
+       E.Salary
+FROM Employees AS E;
+
+SELECT E.EmployeeName,
+       E.Salary
+FROM Employees E;
+```
+
+### 7. AND / OR
+AND and OR are logical operators used to combine multiple conditions in a SQL query.
+- AND: All conditions must be true.
+```sql
+SELECT *
+FROM Employees
+WHERE Age > 25
+AND Salary > 40000;
+
+SELECT *
+FROM Employees
+WHERE Department = 'Testing'
+AND Age > 25
+AND Salary > 40000;
+
+```
+- OR: At least one condition must be true.
+```sql
+SELECT *
+FROM Employees
+WHERE Department = 'HR'
+OR Department = 'Testing';
+
+SELECT *
+FROM Employees
+WHERE Department = 'HR'
+OR Department = 'Testing'
+OR Department = 'Support';
+
+```
+
+```sql
+SELECT *
+FROM Employees
+WHERE (Department = 'Testing' AND Salary > 40000)
+OR Department = 'HR';
+```
+
+### 8. IN / NOT IN
+IN and NOT IN are used to check whether a column value matches or does not match any value in a specified list.
+- IN: Retrieves records matching any value in the list.
+```sql
+SELECT *
+FROM Employees
+WHERE Department IN ('HR', 'Testing', 'Support');
+
+this is equivalent to
+
+SELECT *
+FROM Employees
+WHERE Department = 'HR'
+OR Department = 'Testing'
+OR Department = 'Support';
+```
+
+- NOT IN: Retrieves records that do not match any value in the list.
+```sql
+SELECT *
+FROM Employees
+WHERE Department NOT IN ('HR', 'Testing', 'Support');
+
+SELECT *
+FROM Employees
+WHERE Department != 'HR'
+AND Department != 'Testing'
+AND Department != 'Support';
+```
+
+### 9.BETWEEN
+BETWEEN is used to retrieve records within a specified range of values.
+
+It is commonly used with:
+- Numbers (Salary, Age, EmployeeID)
+- Dates (JoiningDate, DateOfBirth)
+
+```sql
+SELECT *
+FROM Employees
+WHERE Salary BETWEEN 30000 AND 50000;
+
+SELECT *
+FROM Employees
+WHERE Salary NOT BETWEEN 30000 AND 50000;
+
+SELECT *
+FROM Employees
+WHERE Salary BETWEEN 30000 AND 50000
+AND Department = 'Testing';
+
+SELECT *
+FROM Employees
+WHERE Salary BETWEEN 30000 AND 60000
+ORDER BY Salary DESC;
+```
 
 
 
