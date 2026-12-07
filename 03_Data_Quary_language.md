@@ -276,7 +276,27 @@ FROM Employees
 WHERE EmployeeName LIKE 'R%'
 AND Department = 'Testing';
 ```
+### 11. IS NULL / IS NOT NULL
+NULL represents a missing or unknown value in a database column.
+```sql
+SELECT *
+FROM table_name
+WHERE column_name IS NULL;
 
+SELECT *
+FROM Employees
+WHERE Department IS NOT NULL;
+
+SELECT *
+FROM Employees
+WHERE Department IS NULL
+AND Salary > 30000;
+
+SELECT *
+FROM Employees
+WHERE Department IS NULL
+OR Gender IS NULL;
+```
 
 
 
