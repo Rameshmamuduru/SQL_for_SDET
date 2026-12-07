@@ -14,7 +14,7 @@ RENAME          |  	 Rename table
 -----------------------------------------
 ```
 
-### 1.Operations We can do On DataBase:
+### 1. Operations We can do on DataBase:
 
 - Create database        	--- CREATE DATABASE	Create a new database
 - Show databases        	--- SHOW DATABASES	Display all databases
@@ -90,6 +90,113 @@ SELECT DATABASE();
 
 -- =====================================================
 -- END OF DATABASE-LEVEL COMMANDS
+```
+
+### 2. Operations We can do on Tables:
+
+1.	Create table	- CREATE TABLE
+2.	View tables	  - SHOW TABLES
+3.	View table structure - 	DESC, DESCRIBE
+
+```SQL
+CREATE table table1(sid INT, sname VARCHAR(100), age INT);
+
+show tables;
+
+desc table1
+ 
+```
+5.	Modify table structure - 	ALTER TABLE
+
+```SQL
+-- =====================================================
+-- MYSQL ALTER TABLE COMMANDS
+-- Database: QA_Practice
+-- Table: Employees
+-- =====================================================
+
+-- Select database
+USE QA_Practice;
+
+
+-- 1. ADD A SINGLE COLUMN
+
+ALTER TABLE Employees
+ADD PhoneNumber VARCHAR(15);
+
+
+-- 2. ADD MULTIPLE COLUMNS
+
+ALTER TABLE Employees
+ADD Address VARCHAR(200),
+ADD JoiningDate DATE;
+
+
+-- 3. MODIFY COLUMN DATATYPE
+
+ALTER TABLE Employees
+MODIFY EmployeeName VARCHAR(150);
+
+
+-- Modify another column datatype
+
+ALTER TABLE Employees
+MODIFY Salary DECIMAL(12,2);
+
+
+-- 4. RENAME COLUMN
+
+ALTER TABLE Employees
+RENAME COLUMN EmployeeName TO FullName;
+
+
+-- 5. RENAME COLUMN AND MODIFY DATATYPE
+-- CHANGE COLUMN changes both name and datatype
+
+ALTER TABLE Employees
+CHANGE COLUMN FullName EmployeeName VARCHAR(200);
+
+
+-- 6. DROP A SINGLE COLUMN
+
+ALTER TABLE Employees
+DROP COLUMN Gender;
+
+
+-- 7. DROP MULTIPLE COLUMNS
+
+ALTER TABLE Employees
+DROP COLUMN Address,
+DROP COLUMN JoiningDate;
+
+
+-- 8. VIEW TABLE STRUCTURE
+
+DESC Employees;
+
+
+-- =====================================================
+-- END OF ALTER TABLE COMMANDS
+-- =====================================================
+```
+
+7.	Rename table - 	RENAME TABLE
+8.	Delete table - DROP TABLE
+9.	Remove all records - 	TRUNCATE TABLE
+10.	Constraints - 	PRIMARY KEY, FOREIGN KEY, UNIQUE, etc.
+
+
+
+
+
+
+
+
+
+
+
+
+
 -- =====================================================
 ```
 
