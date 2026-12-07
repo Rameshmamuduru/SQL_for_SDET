@@ -1,33 +1,5 @@
 # **SQL & Database Testing Roadmap**
 
-**Senior SDET / Senior QA Automation Engineer – Interview & Real-Time Project Preparation**
-
-This roadmap covers what a senior SDET should know about SQL, relational databases, database testing, API + DB integration, and backend automation.
-
-The target is not just learning SQL queries. You should be able to independently validate backend data, investigate production-like defects, automate database validations, and explain your testing strategy in senior-level interviews.
-
-# **SQL & DB Testing Master Roadmap**
-
-# **12**
-
-Learning levels
-
-# **Senior**
-
-Target proficiency
-
-# **MySQL**
-
-Practice database
-
-# **Java + API**
-
-Automation integration
-
-**Learning approach:** One level at a time → hands-on queries → testing scenarios → interview questions → confirmation before moving to the next level.
-
-## **Overall roadmap**
-
 1. **Level 1 – Database Fundamentals**
 
    Database concepts, RDBMS, DBMS, tables, rows, columns, schemas, primary keys, foreign keys.
