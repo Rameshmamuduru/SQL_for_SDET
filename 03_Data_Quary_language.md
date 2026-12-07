@@ -235,6 +235,47 @@ FROM Employees
 WHERE Salary BETWEEN 30000 AND 60000
 ORDER BY Salary DESC;
 ```
+### 10.LIKE and Not Like
+LIKE is used to search for records based on a specific pattern in a column.
+It is commonly used to search employee names, departments, cities, email addresses, etc.
+
+SQL provides two important wildcard characters:
+
+- **%**	Matches zero or more characters
+- **_**	Matches exactly one character
+
+```sql
+SELECT *
+FROM Employees
+WHERE EmployeeName LIKE 'R%';
+
+SELECT *
+FROM Employees
+WHERE EmployeeName LIKE '%a';
+
+SELECT *
+FROM Employees
+WHERE EmployeeName LIKE '%am%';
+
+SELECT *
+FROM Employees
+WHERE EmployeeName LIKE '_a%';
+```
+
+```sql
+SELECT *
+FROM Employees
+WHERE EmployeeName LIKE '_____';
+
+SELECT *
+FROM Employees
+WHERE EmployeeName NOT LIKE 'R%';
+
+SELECT *
+FROM Employees
+WHERE EmployeeName LIKE 'R%'
+AND Department = 'Testing';
+```
 
 
 
