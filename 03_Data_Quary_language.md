@@ -1,6 +1,6 @@
 ## Data Quary Launguage:
 
-**1. Using WHERE Condition**
+### Using WHERE Condition
 ```SQL
 SELECT column_name
 FROM table_name
@@ -25,7 +25,7 @@ Operator  | 	Meaning
 <=	      |  Less than or equal to
 ```
 
-**2. Using Distinct KeyWords**
+### Using Distinct KeyWords
 ```SQL
 SELECT DISTINCT Department, Gender
 FROM Employees;
@@ -38,7 +38,7 @@ SELECT DISTINCT Department
 FROM Employees;
 ```
 
-**3. Using OrderBy**
+### Using OrderBy
 ORDER BY is used to sort records in ascending or descending order based on one or more columns.
 
 **Syntax**
