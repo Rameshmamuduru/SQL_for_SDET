@@ -1,0 +1,98 @@
+## DDL (Data Definition Language):
+
+DDL stands for Data Definition Language. It is used to define and manage database objects such as databases, tables, columns and constraints.
+
+**DDL Commands**
+```
+Command	        |    Purpose
+----------------------------------------
+CREATE	        |    Create database/table
+ALTER           |    Modify table structure
+DROP            |    Delete database/table
+TRUNCATE        |	   Remove all records
+RENAME          |  	 Rename table
+-----------------------------------------
+```
+
+### 1.Operations We can do On DataBase:
+
+- Create database        	--- CREATE DATABASE	Create a new database
+- Show databases        	--- SHOW DATABASES	Display all databases
+- Select database        	--- USE	Select a database to work with
+- Alter database	        --- ALTER DATABASE	Modify database properties
+- Drop database	          --- DROP DATABASE	Delete a database
+- Rename database	        --- No direct RENAME DATABASE in MySQL	Requires migration/recreation approach
+- Check current database	--- SELECT DATABASE()	Display selected database
+
+```SQL
+-- =====================================================
+-- MYSQL DATABASE-LEVEL COMMANDS
+-- =====================================================
+
+
+-- 1. CREATE DATABASE
+-- Creates a new database
+
+CREATE DATABASE QA_Practice;
+
+
+-- 2. SHOW DATABASES
+-- Displays all databases in the MySQL server
+
+SHOW DATABASES;
+
+
+-- 3. SELECT DATABASE
+-- Selects a database to work with
+
+USE QA_Practice;
+
+
+-- 4. ALTER DATABASE
+-- Modifies database properties
+
+-- Change character set
+ALTER DATABASE QA_Practice
+CHARACTER SET = utf8mb4;
+
+-- Change collation
+ALTER DATABASE QA_Practice
+COLLATE = utf8mb4_0900_ai_ci;
+
+-- Display database properties
+SHOW CREATE DATABASE QA_Practice;
+
+
+-- 5. DROP DATABASE
+-- Deletes a database permanently, including its tables and data
+
+-- DROP DATABASE QA_Practice;
+
+-- Safer version: avoids an error if the database doesn't exist
+-- DROP DATABASE IF EXISTS QA_Practice;
+
+
+-- 6. RENAME DATABASE
+-- MySQL does not support a direct RENAME DATABASE command.
+-- Alternative: create a new database, export the old database,
+-- import its data into the new database, verify, and then
+-- drop the old database if everything is correct.
+
+-- Example:
+-- CREATE DATABASE QA_Automation;
+
+
+-- 7. CHECK CURRENT DATABASE
+-- Displays the currently selected database
+
+SELECT DATABASE();
+
+
+-- =====================================================
+-- END OF DATABASE-LEVEL COMMANDS
+-- =====================================================
+```
+
+
+
+
