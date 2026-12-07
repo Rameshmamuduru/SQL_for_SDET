@@ -185,6 +185,20 @@ DESC Employees;
 9.	Remove all records - 	TRUNCATE TABLE
 10.	Constraints - 	PRIMARY KEY, FOREIGN KEY, UNIQUE, etc.
 
+```SQL
+-- DROP: Delete complete table
+DROP TABLE Employees;
+
+-- TRUNCATE: Remove all records, keep table
+TRUNCATE TABLE Employees;
+
+-- DELETE: Remove selected records
+DELETE FROM Employees
+WHERE EmployeeID = 101;
+
+-- DELETE: Remove all records, keep table
+DELETE FROM Employees;
+```
 
 
 
