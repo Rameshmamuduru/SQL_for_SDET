@@ -155,6 +155,7 @@ Very important for senior SDET
 | LEFT JOIN  | All left records and matching right records |
 | RIGHT JOIN | All right records and matching left records |
 | CROSS JOIN | Cartesian product                           |
+| Full Outer join   | All records from both tables, matching where possible  |
 | SELF JOIN  | Join a table with itself                    |
 
 Also learn:
