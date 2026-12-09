@@ -1,8 +1,3 @@
-Before moving to stored procedure functional testing, you should cover **Database Schema Testing** first.
-
-As an SDET, schema testing verifies whether the database structure matches the requirements and technical design.
-
-You don't need to validate every metadata column in every project. Focus on the following mandatory scenarios.
 
 # **1. Mandatory Database Schema Testing Scenarios**
 
