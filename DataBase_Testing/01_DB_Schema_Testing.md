@@ -51,53 +51,36 @@ Here is the reference table.
 | 9  | Default value validation     | `INFORMATION_SCHEMA.COLUMNS`                         | `COLUMN_DEFAULT`                                                                |
 | 10 | Auto-increment validation    | `INFORMATION_SCHEMA.COLUMNS`                         | `EXTRA`                                                                         |
 
-## **1. Other useful MySQL built-in functions**
+## 1.Table Validation Meta Data columns:
 
-These functions can help with schema validation and result checking.
+### Must know
 
-| Function     | Purpose                         | Example                                       |
-| ------------ | ------------------------------- | --------------------------------------------- |
-| `DATABASE()` | Get currently selected database | `SELECT DATABASE();`                          |
-| `COUNT()`    | Count rows or columns           | `SELECT COUNT(*) FROM employees;`             |
-| `UPPER()`    | Convert text to uppercase       | `SELECT UPPER('employees');`                  |
-| `LOWER()`    | Convert text to lowercase       | `SELECT LOWER('EMPLOYEES');`                  |
-| `CONCAT()`   | Combine text values             | `SELECT CONCAT('company','_db');`             |
-| `IFNULL()`   | Replace NULL with another value | `SELECT IFNULL(COLUMN_DEFAULT,'No Default');` |
-| `COALESCE()` | Return first non-NULL value     | `SELECT COALESCE(NULL,'Active');`             |
+| Column            | Why should an SDET know it?           |
+| ----------------- | ------------------------------------- |
+| `TABLE_NAME`      | Verify required tables exist          |
+| `TABLE_SCHEMA`    | Verify the correct database           |
+| `TABLE_TYPE`      | Identify BASE TABLE vs VIEW           |
+| `ENGINE`          | Validate storage engine               |
+| `AUTO_INCREMENT`  | Validate auto-increment configuration |
+| `TABLE_COLLATION` | Validate character collation          |
 
-## **2. Built-in MySQL commands for schema inspection**
+### Good to know
 
-| Command                               | Purpose                                   |
-| ------------------------------------- | ----------------------------------------- |
-| `SHOW DATABASES;`                     | Display databases                         |
-| `SHOW TABLES;`                        | Display tables in selected database       |
-| `SHOW FULL TABLES;`                   | Display tables and views                  |
-| `DESCRIBE employees;`                 | Display table column structure            |
-| `SHOW COLUMNS FROM employees;`        | Display column details                    |
-| `SHOW CREATE TABLE employees;`        | Display complete table creation statement |
-| `SHOW INDEX FROM employees;`          | Display index information                 |
-| `SHOW CREATE VIEW employee_view;`     | Display view definition                   |
-| `SHOW CREATE PROCEDURE get_employee;` | Display procedure definition              |
-| `SHOW CREATE FUNCTION get_salary;`    | Display function definition               |
-| `SHOW TRIGGERS;`                      | Display triggers in selected database     |
+| Column          | Why should an SDET know it?       |
+| --------------- | --------------------------------- |
+| `TABLE_ROWS`    | Understand approximate row counts |
+| `DATA_LENGTH`   | Understand table data size        |
+| `INDEX_LENGTH`  | Understand index storage size     |
+| `ROW_FORMAT`    | Understand how rows are stored    |
+| `TABLE_COMMENT` | Understand table descriptions     |
 
-## **3. What should you prioritize?**
+### Basic awareness
 
-| Priority        | What to learn                                              |
-| --------------- | ---------------------------------------------------------- |
-| Must learn      | `INFORMATION_SCHEMA.TABLES`, `COLUMNS`                     |
-| Must learn      | `KEY_COLUMN_USAGE`, `STATISTICS`                           |
-| Must learn      | `TABLE_CONSTRAINTS`                                        |
-| Must learn      | `DATABASE()`, `COUNT()`                                    |
-| Useful commands | `DESCRIBE`, `SHOW CREATE TABLE`, `SHOW INDEX`              |
-| Additional      | `REFERENTIAL_CONSTRAINTS`, `VIEWS`, `ROUTINES`, `TRIGGERS` |
+| Column           | Purpose                                           |
+| ---------------- | ------------------------------------------------- |
+| `VERSION`        | Table format version                              |
+| `AVG_ROW_LENGTH` | Average row size                                  |
+| `CREATE_TIME`    | Table creation timestamp                          |
+| `UPDATE_TIME`    | Last update timestamp; may be NULL or unavailable |
+| `CREATE_OPTIONS` | Additional table creation options                 |
 
-**Important distinction:**
-
-- `INFORMATION_SCHEMA.TABLES` → Metadata table.
-- `COLUMN_NAME` → Metadata column.
-- `DATABASE()` → Built-in MySQL function.
-- `COUNT()` → Aggregate function.
-- `DESCRIBE` → MySQL command.
-
-For your database testing, focus on metadata tables first. They are especially useful when you later automate schema validation using Java, JDBC and TestNG.
