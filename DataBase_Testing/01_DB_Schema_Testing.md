@@ -85,7 +85,7 @@ Here is the reference table.
 | `CREATE_OPTIONS` | Additional table creation options                 |
 
 
-## Column validation metadata columns:
+## 2. Column validation metadata columns:
 ### **Must know**
 
 | **Column**         | **Why should an SDET know it?**                                             |
