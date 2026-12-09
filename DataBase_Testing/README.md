@@ -42,3 +42,66 @@ Actual Result	  - Employee details stored correctly
 Status	        - PASS
 ```
 
+
+Yes. MySQL provides several other metadata tables under `INFORMATION_SCHEMA`, apart from the five you listed.
+
+For database testing, these are the important ones to learn.
+
+## **1. Important INFORMATION_SCHEMA metadata tables**
+
+| Metadata table            | Purpose                         | Database testing usage           |
+| ------------------------- | ------------------------------- | -------------------------------- |
+| `TABLES`                  | Table and view information      | Table validation                 |
+| `COLUMNS`                 | Column information              | Column and data type validation  |
+| `KEY_COLUMN_USAGE`        | Primary and foreign key details | Key validation                   |
+| `TABLE_CONSTRAINTS`       | Constraint information          | PK, FK, UNIQUE, CHECK validation |
+| `STATISTICS`              | Index information               | Index validation                 |
+| `REFERENTIAL_CONSTRAINTS` | Foreign key rules               | ON DELETE / ON UPDATE validation |
+| `VIEWS`                   | View information                | View validation                  |
+| `ROUTINES`                | Stored procedures and functions | Procedure/function validation    |
+| `TRIGGERS`                | Trigger information             | Trigger validation               |
+| `PARAMETERS`              | Procedure/function parameters   | Parameter validation             |
+| `SCHEMATA`                | Database information            | Database validation              |
+
+## **2. Additional metadata tables**
+
+| Metadata table                          | Purpose                                                    |
+| --------------------------------------- | ---------------------------------------------------------- |
+| `PARTITIONS`                            | Partition information                                      |
+| `ENGINES`                               | Supported storage engines                                  |
+| `EVENTS`                                | Scheduled database events                                  |
+| `FILES`                                 | Tablespace and file information                            |
+| `PLUGINS`                               | Installed MySQL plugins                                    |
+| `COLLATIONS`                            | Supported collations                                       |
+| `CHARACTER_SETS`                        | Supported character sets                                   |
+| `COLLATION_CHARACTER_SET_APPLICABILITY` | Maps collations to character sets                          |
+| `PROCESSLIST`                           | Current server threads and queries (subject to privileges) |
+
+## **3. Which ones should you prioritize for DB testing?**
+
+I recommend learning these first:
+
+High priority
+
+1. `TABLES`
+2. `COLUMNS`
+3. `KEY_COLUMN_USAGE`
+4. `TABLE_CONSTRAINTS`
+5. `STATISTICS`
+6. `REFERENTIAL_CONSTRAINTS`
+7. `VIEWS`
+8. `ROUTINES`
+9. `TRIGGERS`
+10. `PARAMETERS`
+11. `SCHEMATA`
+
+## **4. Query to see all available metadata tables**
+
+You can execute:
+
+```
+SELECT TABLE_NAME
+FROM INFORMATION_SCHEMA.TABLES
+WHERE TABLE_SCHEMA = 'information_schema'
+ORDER BY TABLE_NAME;
+```
