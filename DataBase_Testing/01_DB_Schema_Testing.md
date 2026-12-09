@@ -155,4 +155,30 @@ Here is the reference table.
 | `REFERENCED_TABLE_SCHEMA`       | Referenced database name; useful when examining cross-schema foreign keys |
 | `POSITION_IN_UNIQUE_CONSTRAINT` | Maps foreign key columns to referenced unique-key column positions        |
 
+### 4. Table constraints:
+### **Must know**
+
+| **Column**          | **Why should an SDET know it?**                                           |
+| ------------------- | ------------------------------------------------------------------------- |
+| `CONSTRAINT_NAME`   | Identify the constraint name (PRIMARY, foreign key name, etc.)            |
+| `CONSTRAINT_TYPE`   | Identify the type of constraint (PRIMARY KEY, FOREIGN KEY, UNIQUE, CHECK) |
+| `TABLE_NAME`        | Identify the table on which the constraint is defined                     |
+| `TABLE_SCHEMA`      | Verify the database containing the table                                  |
+| `CONSTRAINT_SCHEMA` | Verify the database where the constraint is defined                       |
+
+### **Good to know**
+
+| **Column**           | **Why should an SDET know it?**                                                        |
+| -------------------- | -------------------------------------------------------------------------------------- |
+| `ENFORCED`           | Check whether a CHECK constraint is enforced by the database (YES/NO, where supported) |
+| `TABLE_CATALOG`      | Identify the catalog associated with the table                                         |
+| `CONSTRAINT_CATALOG` | Identify the catalog associated with the constraint                                    |
+
+### **Basic awareness**
+
+| **Column** | **Purpose**                                                                               |
+| ---------- | ----------------------------------------------------------------------------------------- |
+| `NULL`     | Not applicable; `TABLE_CONSTRAINTS` does not have a general-purpose NULL metadata column. |
+
+
 
