@@ -42,6 +42,40 @@ Actual Result	  - Employee details stored correctly
 Status	        - PASS
 ```
 
+## **1. Important types of database testing**
+
+| No. | Database testing type       | What do we validate?                                       | Priority |
+| --- | --------------------------- | ---------------------------------------------------------- | -------- |
+| 1   | Schema Testing              | Tables, columns, data types, constraints, indexes          | High     |
+| 2   | Functional Testing          | Database business logic and operations                     | High     |
+| 3   | Stored Procedure Testing    | Procedure parameters, execution and results                | High     |
+| 4   | Function Testing            | User-defined database functions and return values          | High     |
+| 5   | Trigger Testing             | Automatic database actions after INSERT, UPDATE, DELETE    | High     |
+| 6   | Data Integrity Testing      | Data consistency and relationships between tables          | High     |
+| 7   | CRUD Testing                | INSERT, SELECT, UPDATE, DELETE operations                  | High     |
+| 8   | Transaction Testing         | COMMIT, ROLLBACK and transaction consistency               | High     |
+| 9   | Migration Testing           | Data correctness after moving from one database to another | Medium   |
+| 10  | Performance Testing         | Query execution time and database performance              | High     |
+| 11  | Security Testing            | Database permissions, roles and unauthorized access        | High     |
+| 12  | Concurrency Testing         | Multiple users accessing/updating data simultaneously      | Medium   |
+| 13  | Backup and Recovery Testing | Database backup and restoration                            | Medium   |
+| 14  | View Testing                | View definitions and returned records                      | Medium   |
+
+## **2. Understand with practical examples**
+
+| Testing type     | Practical test scenario                                                 |
+| ---------------- | ----------------------------------------------------------------------- |
+| Schema           | Verify `employees` table has the required columns.                      |
+| Stored Procedure | Execute `GetEmployee(101)` and validate the output.                     |
+| Function         | Verify salary calculation returns the correct amount.                   |
+| Trigger          | Update employee salary and verify `salaryaudit` gets a new record.      |
+| Data Integrity   | Verify an employee cannot reference a non-existing department.          |
+| CRUD             | Insert an employee and verify the record.                               |
+| Transaction      | Roll back an employee insertion and verify the record is absent.        |
+| Performance      | Check how long an employee search query takes.                          |
+| Security         | Verify a user without DELETE permission cannot delete employee records. |
+| Concurrency      | Verify simultaneous salary updates do not cause inconsistent data.      |
+
 
 ====================================================================
 ====================================================================
