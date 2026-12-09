@@ -32,150 +32,72 @@ AND TABLE_NAME = 'employees';
 | 10 | Auto-increment validation    | `INFORMATION_SCHEMA.COLUMNS`                          | ID is generated automatically where required   | Medium   |
 
 
-## **1. Table validation**
+For the 10 DB schema testing scenarios, MySQL provides built-in metadata tables and SQL functions that help us validate the database structure.
 
-**Requirement:** The database must contain an `employees` table.
+Here is the reference table.
 
-```
-SELECT TABLE_NAME
-FROM INFORMATION_SCHEMA.TABLES
-WHERE TABLE_SCHEMA = DATABASE()
-AND TABLE_NAME = 'employees';
-```
+## **DB Schema Testing – Built-in methods and functions**
 
-Expected: One record should be returned.
+| #  | Test Scenario                | Built-in metadata table                              | Important columns / functions                                                   |
+| -- | ---------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------- |
+| 1  | Table validation             | `INFORMATION_SCHEMA.TABLES`                          | `TABLE_NAME`, `TABLE_SCHEMA`, `TABLE_TYPE`, `DATABASE()`                        |
+| 2  | Column validation            | `INFORMATION_SCHEMA.COLUMNS`                         | `COLUMN_NAME`, `TABLE_NAME`, `ORDINAL_POSITION`                                 |
+| 3  | Data type validation         | `INFORMATION_SCHEMA.COLUMNS`                         | `DATA_TYPE`, `COLUMN_TYPE`                                                      |
+| 4  | Column size validation       | `INFORMATION_SCHEMA.COLUMNS`                         | `COLUMN_TYPE`, `CHARACTER_MAXIMUM_LENGTH`, `NUMERIC_PRECISION`, `NUMERIC_SCALE` |
+| 5  | NULL validation              | `INFORMATION_SCHEMA.COLUMNS`                         | `IS_NULLABLE`                                                                   |
+| 6  | Primary key validation       | `INFORMATION_SCHEMA.KEY_COLUMN_USAGE`                | `CONSTRAINT_NAME`, `COLUMN_NAME`                                                |
+| 7  | Foreign key validation       | `INFORMATION_SCHEMA.KEY_COLUMN_USAGE`                | `REFERENCED_TABLE_NAME`, `REFERENCED_COLUMN_NAME`                               |
+| 8  | Unique constraint validation | `INFORMATION_SCHEMA.TABLE_CONSTRAINTS`, `STATISTICS` | `CONSTRAINT_TYPE`, `INDEX_NAME`, `NON_UNIQUE`                                   |
+| 9  | Default value validation     | `INFORMATION_SCHEMA.COLUMNS`                         | `COLUMN_DEFAULT`                                                                |
+| 10 | Auto-increment validation    | `INFORMATION_SCHEMA.COLUMNS`                         | `EXTRA`                                                                         |
 
-## **2. Column validation**
+## **1. Other useful MySQL built-in functions**
 
-**Requirement:** Employees table must contain EmpID, Name, Email and Salary.
+These functions can help with schema validation and result checking.
 
-```
-SELECT COLUMN_NAME
-FROM INFORMATION_SCHEMA.COLUMNS
-WHERE TABLE_SCHEMA = DATABASE()
-AND TABLE_NAME = 'employees';
-```
+| Function     | Purpose                         | Example                                       |
+| ------------ | ------------------------------- | --------------------------------------------- |
+| `DATABASE()` | Get currently selected database | `SELECT DATABASE();`                          |
+| `COUNT()`    | Count rows or columns           | `SELECT COUNT(*) FROM employees;`             |
+| `UPPER()`    | Convert text to uppercase       | `SELECT UPPER('employees');`                  |
+| `LOWER()`    | Convert text to lowercase       | `SELECT LOWER('EMPLOYEES');`                  |
+| `CONCAT()`   | Combine text values             | `SELECT CONCAT('company','_db');`             |
+| `IFNULL()`   | Replace NULL with another value | `SELECT IFNULL(COLUMN_DEFAULT,'No Default');` |
+| `COALESCE()` | Return first non-NULL value     | `SELECT COALESCE(NULL,'Active');`             |
 
-Expected: All four columns should exist.
+## **2. Built-in MySQL commands for schema inspection**
 
-## **3. Data type validation**
+| Command                               | Purpose                                   |
+| ------------------------------------- | ----------------------------------------- |
+| `SHOW DATABASES;`                     | Display databases                         |
+| `SHOW TABLES;`                        | Display tables in selected database       |
+| `SHOW FULL TABLES;`                   | Display tables and views                  |
+| `DESCRIBE employees;`                 | Display table column structure            |
+| `SHOW COLUMNS FROM employees;`        | Display column details                    |
+| `SHOW CREATE TABLE employees;`        | Display complete table creation statement |
+| `SHOW INDEX FROM employees;`          | Display index information                 |
+| `SHOW CREATE VIEW employee_view;`     | Display view definition                   |
+| `SHOW CREATE PROCEDURE get_employee;` | Display procedure definition              |
+| `SHOW CREATE FUNCTION get_salary;`    | Display function definition               |
+| `SHOW TRIGGERS;`                      | Display triggers in selected database     |
 
-**Requirement:** EmpID should be INT and Salary should be DECIMAL.
+## **3. What should you prioritize?**
 
-```
-SELECT COLUMN_NAME, DATA_TYPE
-FROM INFORMATION_SCHEMA.COLUMNS
-WHERE TABLE_SCHEMA = DATABASE()
-AND TABLE_NAME = 'employees';
-```
+| Priority        | What to learn                                              |
+| --------------- | ---------------------------------------------------------- |
+| Must learn      | `INFORMATION_SCHEMA.TABLES`, `COLUMNS`                     |
+| Must learn      | `KEY_COLUMN_USAGE`, `STATISTICS`                           |
+| Must learn      | `TABLE_CONSTRAINTS`                                        |
+| Must learn      | `DATABASE()`, `COUNT()`                                    |
+| Useful commands | `DESCRIBE`, `SHOW CREATE TABLE`, `SHOW INDEX`              |
+| Additional      | `REFERENTIAL_CONSTRAINTS`, `VIEWS`, `ROUTINES`, `TRIGGERS` |
 
-Expected:
+**Important distinction:**
 
-| Column | Expected data type |
-| ------ | ------------------ |
-| EmpID  | int                |
-| Name   | varchar            |
-| Email  | varchar            |
-| Salary | decimal            |
+- `INFORMATION_SCHEMA.TABLES` → Metadata table.
+- `COLUMN_NAME` → Metadata column.
+- `DATABASE()` → Built-in MySQL function.
+- `COUNT()` → Aggregate function.
+- `DESCRIBE` → MySQL command.
 
-## **4. Column size validation**
-
-**Requirement:** Name should support 100 characters.
-
-```
-SELECT COLUMN_NAME, COLUMN_TYPE
-FROM INFORMATION_SCHEMA.COLUMNS
-WHERE TABLE_SCHEMA = DATABASE()
-AND TABLE_NAME = 'employees';
-```
-
-Expected: `varchar(100)`.
-
-## **5. NULL validation**
-
-**Requirement:** EmpID and Name must not accept NULL.
-
-```
-SELECT COLUMN_NAME, IS_NULLABLE
-FROM INFORMATION_SCHEMA.COLUMNS
-WHERE TABLE_SCHEMA = DATABASE()
-AND TABLE_NAME = 'employees';
-```
-
-Expected:
-
-| Column | Expected |
-| ------ | -------- |
-| EmpID  | NO       |
-| Name   | NO       |
-| Email  | YES      |
-
-## **6. Primary key validation**
-
-**Requirement:** EmpID must be the primary key.
-
-```
-SELECT COLUMN_NAME, COLUMN_KEY
-FROM INFORMATION_SCHEMA.COLUMNS
-WHERE TABLE_SCHEMA = DATABASE()
-AND TABLE_NAME = 'employees';
-```
-
-Expected: EmpID should have `PRI` in COLUMN_KEY.
-
-## **7. Foreign key validation**
-
-**Requirement:** Employees table should reference the Departments table.
-
-```
-SELECT
-    COLUMN_NAME,
-    REFERENCED_TABLE_NAME,
-    REFERENCED_COLUMN_NAME
-FROM INFORMATION_SCHEMA.KEY_COLUMN_USAGE
-WHERE TABLE_SCHEMA = DATABASE()
-AND TABLE_NAME = 'employees'
-AND REFERENCED_TABLE_NAME IS NOT NULL;
-```
-
-Expected: The foreign key should reference the correct table and column.
-
-## **8. Unique constraint validation**
-
-**Requirement:** Email must be unique.
-
-```
-SELECT COLUMN_NAME, COLUMN_KEY
-FROM INFORMATION_SCHEMA.COLUMNS
-WHERE TABLE_SCHEMA = DATABASE()
-AND TABLE_NAME = 'employees';
-```
-
-Expected: Email should have `UNI` if it has a single-column unique index.
-
-For a complete check, also inspect `INFORMATION_SCHEMA.STATISTICS`, especially for composite unique indexes.
-
-## **9. Default value validation**
-
-**Requirement:** Status should have a default value of `Active`.
-
-```
-SELECT COLUMN_NAME, COLUMN_DEFAULT
-FROM INFORMATION_SCHEMA.COLUMNS
-WHERE TABLE_SCHEMA = DATABASE()
-AND TABLE_NAME = 'employees';
-```
-
-Expected: Status should have `Active` as its default.
-
-## **10. Auto-increment validation**
-
-**Requirement:** EmpID should be automatically generated.
-
-```
-SELECT COLUMN_NAME, EXTRA
-FROM INFORMATION_SCHEMA.COLUMNS
-WHERE TABLE_SCHEMA = DATABASE()
-AND TABLE_NAME = 'employees';
-```
-
+For your database testing, focus on metadata tables first. They are especially useful when you later automate schema validation using Java, JDBC and TestNG.
