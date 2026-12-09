@@ -43,9 +43,8 @@ Status	        - PASS
 ```
 
 
-Yes. MySQL provides several other metadata tables under `INFORMATION_SCHEMA`, apart from the five you listed.
-
-For database testing, these are the important ones to learn.
+====================================================================
+====================================================================
 
 ## **1. Important INFORMATION_SCHEMA metadata tables**
 
