@@ -84,3 +84,42 @@ Here is the reference table.
 | `UPDATE_TIME`    | Last update timestamp; may be NULL or unavailable |
 | `CREATE_OPTIONS` | Additional table creation options                 |
 
+
+## Column validation metadata columns:
+### **Must know**
+
+| **Column**         | **Why should an SDET know it?**                                             |
+| ------------------ | --------------------------------------------------------------------------- |
+| `COLUMN_NAME`      | Verify required columns exist                                               |
+| `TABLE_NAME`       | Verify which table the column belongs to                                    |
+| `TABLE_SCHEMA`     | Verify the correct database                                                 |
+| `DATA_TYPE`        | Validate data types such as INT, VARCHAR, DECIMAL                           |
+| `COLUMN_TYPE`      | Validate complete data type definitions, such as VARCHAR(100), INT UNSIGNED |
+| `IS_NULLABLE`      | Verify whether a column allows NULL values                                  |
+| `COLUMN_KEY`       | Identify PRI, UNI, and MUL key indicators                                   |
+| `COLUMN_DEFAULT`   | Validate default values                                                     |
+| `EXTRA`            | Validate AUTO_INCREMENT and other extra column properties                   |
+| `ORDINAL_POSITION` | Validate column order                                                       |
+
+### **Good to know**
+
+| **Column**                 | **Why should an SDET know it?**                                         |
+| -------------------------- | ----------------------------------------------------------------------- |
+| `CHARACTER_MAXIMUM_LENGTH` | Validate maximum character length of string columns                     |
+| `CHARACTER_OCTET_LENGTH`   | Understand maximum storage length in bytes for string columns           |
+| `NUMERIC_PRECISION`        | Validate total numeric precision                                        |
+| `NUMERIC_SCALE`            | Validate digits after the decimal point                                 |
+| `CHARACTER_SET_NAME`       | Validate character set of a string column                               |
+| `COLLATION_NAME`           | Validate column-level collation                                         |
+| `DATETIME_PRECISION`       | Validate fractional seconds precision for TIME, DATETIME, and TIMESTAMP |
+| `GENERATION_EXPRESSION`    | Inspect generated column expressions                                    |
+
+### **Basic awareness**
+
+| **Column**       | **Purpose**                                                        |
+| ---------------- | ------------------------------------------------------------------ |
+| `PRIVILEGES`     | Shows privileges applicable to the column                          |
+| `SRS_ID`         | Spatial reference system identifier for applicable spatial columns |
+| `COLUMN_COMMENT` | Stores descriptions or comments about a column                     |
+| `IS_GENERATED`   | Indicates whether a column is generated                            |
+| `SRS_ID`         | Identifies the spatial reference system, where applicable          |
