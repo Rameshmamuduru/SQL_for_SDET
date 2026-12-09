@@ -16,23 +16,21 @@ FROM INFORMATION_SCHEMA.COLUMNS
 AND TABLE_NAME = 'employees';
 ```
 
-
 ## **Most important DB schema testing scenarios**
 
-| #  | Test scenario                | What to validate                               | Priority |
-| -- | ---------------------------- | ---------------------------------------------- | -------- |
-| 1  | Table validation             | Required tables exist                          | High     |
-| 2  | Column validation            | Required columns exist                         | High     |
-| 3  | Data type validation         | INT, VARCHAR, DECIMAL, DATE, etc.              | High     |
-| 4  | Column size validation       | VARCHAR(100), DECIMAL(10,2), etc.              | High     |
-| 5  | NULL validation              | Mandatory columns should be NOT NULL           | High     |
-| 6  | Primary key validation       | Correct primary key is defined                 | High     |
-| 7  | Foreign key validation       | Correct relationships between tables           | High     |
-| 8  | Unique constraint validation | Duplicate values are restricted where required | High     |
-| 9  | Default value validation     | Correct default values are configured          | Medium   |
-| 10 | Auto-increment validation    | ID is generated automatically where required   | Medium   |
+| #  | Test Scenario                | SQL Query / Metadata Table                            | What to Validate                               | Priority |
+| -- | ---------------------------- | ----------------------------------------------------- | ---------------------------------------------- | -------- |
+| 1  | Table validation             | `INFORMATION_SCHEMA.TABLES`                           | Required tables exist                          | High     |
+| 2  | Column validation            | `INFORMATION_SCHEMA.COLUMNS`                          | Required columns exist                         | High     |
+| 3  | Data type validation         | `INFORMATION_SCHEMA.COLUMNS`                          | INT, VARCHAR, DECIMAL, DATE, etc.              | High     |
+| 4  | Column size validation       | `INFORMATION_SCHEMA.COLUMNS`                          | VARCHAR(100), DECIMAL(10,2), etc.              | High     |
+| 5  | NULL validation              | `INFORMATION_SCHEMA.COLUMNS`                          | Mandatory columns should be NOT NULL           | High     |
+| 6  | Primary key validation       | `INFORMATION_SCHEMA.KEY_COLUMN_USAGE`                 | Correct primary key is defined                 | High     |
+| 7  | Foreign key validation       | `INFORMATION_SCHEMA.KEY_COLUMN_USAGE`                 | Correct relationships between tables           | High     |
+| 8  | Unique constraint validation | `INFORMATION_SCHEMA.TABLE_CONSTRAINTS` / `STATISTICS` | Duplicate values are restricted where required | High     |
+| 9  | Default value validation     | `INFORMATION_SCHEMA.COLUMNS`                          | Correct default values are configured          | Medium   |
+| 10 | Auto-increment validation    | `INFORMATION_SCHEMA.COLUMNS`                          | ID is generated automatically where required   | Medium   |
 
-Let's understand how to test each one.
 
 ## **1. Table validation**
 
