@@ -31,8 +31,8 @@ Testing DB functionality, and non-functional such as performance, security etc
 - Application-to-database data validation
 - And Performence and Security testing.
 
-### Ceation of Test cases:
-
+### Creation of Test cases:
+```table
 Test Case ID    - 	DB_TC_001
 Scenario	      - Verify employee record insertion
 Precondition    - 	Employee registration completed successfully
@@ -40,4 +40,5 @@ Test Steps	    - Execute SELECT query
 Expected Result -	Employee details should be stored correctly
 Actual Result	  - Employee details stored correctly
 Status	        - PASS
+```
 
