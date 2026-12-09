@@ -123,3 +123,36 @@ Here is the reference table.
 | `COLUMN_COMMENT` | Stores descriptions or comments about a column                     |
 | `IS_GENERATED`   | Indicates whether a column is generated                            |
 | `SRS_ID`         | Identifies the spatial reference system, where applicable          |
+
+
+## 3. For Key column usage:
+### **Must know**
+
+| **Column**                      | **Why should an SDET know it?**                                                           |
+| ------------------------------- | ----------------------------------------------------------------------------------------- |
+| `CONSTRAINT_NAME`               | Identify the constraint name (PRIMARY, foreign key name, etc.)                            |
+| `TABLE_NAME`                    | Identify the table containing the key                                                     |
+| `COLUMN_NAME`                   | Identify which column participates in the key                                             |
+| `TABLE_SCHEMA`                  | Verify the database containing the table                                                  |
+| `CONSTRAINT_SCHEMA`             | Verify the database where the constraint is defined                                       |
+| `ORDINAL_POSITION`              | Validate the position of a column within a composite key                                  |
+| `POSITION_IN_UNIQUE_CONSTRAINT` | Identify the corresponding column position in the referenced unique key for a foreign key |
+
+### **Good to know**
+
+| **Column**                | **Why should an SDET know it?**                       |
+| ------------------------- | ----------------------------------------------------- |
+| `REFERENCED_TABLE_SCHEMA` | Identify the database containing the referenced table |
+| `REFERENCED_TABLE_NAME`   | Identify the parent/referenced table                  |
+| `REFERENCED_COLUMN_NAME`  | Identify the referenced column                        |
+| `TABLE_CATALOG`           | Identify the catalog associated with the table        |
+| `CONSTRAINT_CATALOG`      | Identify the catalog associated with the constraint   |
+
+### **Basic awareness**
+
+| **Column**                      | **Purpose**                                                               |
+| ------------------------------- | ------------------------------------------------------------------------- |
+| `REFERENCED_TABLE_SCHEMA`       | Referenced database name; useful when examining cross-schema foreign keys |
+| `POSITION_IN_UNIQUE_CONSTRAINT` | Maps foreign key columns to referenced unique-key column positions        |
+
+
