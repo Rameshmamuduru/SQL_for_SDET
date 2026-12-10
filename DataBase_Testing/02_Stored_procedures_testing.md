@@ -1,14 +1,10 @@
 # **Real-time Stored Procedure Testing Scenarios – MySQL**
 
-As an SDET, you should test stored procedures from three perspectives:
+- should test stored procedures from three perspectives:
 
 1. **Functional testing** – Does the procedure perform the expected operation?
 2. **Negative testing** – Does it handle invalid inputs and errors correctly?
 3. **Database validation** – Does it correctly insert, update, delete, and retrieve database records?
-
-Below are the practical scenarios used in real-time database/API testing projects.
-
-Let's use an employee management application as our example.
 
 ## **1. Stored procedure testing – Complete scenario checklist**
 
