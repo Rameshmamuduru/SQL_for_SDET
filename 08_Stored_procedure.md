@@ -141,3 +141,132 @@ OUT
 INOUT
 
 Submit answer
+
+
+In MySQL stored procedures, we handle exceptions using **DECLARE HANDLER**.
+
+A handler tells MySQL what action to perform when an error or specific condition occurs during procedure execution.
+
+## **1. Types of exception handlers**
+
+MySQL supports three main handler actions:
+
+| Handler  | Meaning                                                            |
+| -------- | ------------------------------------------------------------------ |
+| CONTINUE | Handles the error and continues execution with the next statement. |
+| EXIT     | Handles the error and exits the current BEGIN...END block.         |
+| UNDO     | Not supported in MySQL.                                            |
+
+## **2. Types of conditions**
+
+| Condition    | Meaning                                    |
+| ------------ | ------------------------------------------ |
+| SQLEXCEPTION | Handles SQL errors.                        |
+| SQLWARNING   | Handles SQL warnings.                      |
+| NOT FOUND    | Handles situations where no data is found. |
+
+## **3. Example – EXIT handler**
+
+Suppose we have an `employees` table.
+
+```
+DELIMITER //
+
+CREATE PROCEDURE GetEmployee(IN emp_id INT)
+BEGIN
+
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        SELECT 'An error occurred' AS ErrorMessage;
+    END;
+
+    SELECT *
+    FROM employees
+    WHERE employeeid = emp_id;
+
+END //
+
+DELIMITER ;
+```
+
+Execute:
+
+```
+CALL GetEmployee(101);
+```
+
+If a SQL exception occurs, the handler executes and the procedure exits.
+
+## **4. Example – CONTINUE handler**
+
+```
+DELIMITER //
+
+CREATE PROCEDURE TestHandler()
+BEGIN
+
+    DECLARE CONTINUE HANDLER FOR SQLEXCEPTION
+    BEGIN
+        SELECT 'Error occurred' AS Message;
+    END;
+
+    INSERT INTO employees(employeeid)
+    VALUES (101);
+
+    SELECT 'Procedure execution continued' AS Message;
+
+END //
+
+DELIMITER ;
+```
+
+If the INSERT fails, the handler executes, and MySQL continues with the next statement.
+
+## **5. Example – NOT FOUND handler**
+
+This is commonly used with cursors and SELECT INTO statements.
+
+```
+DECLARE CONTINUE HANDLER FOR NOT FOUND
+SET finished = TRUE;
+```
+
+It handles situations where the query does not find a matching row.
+
+## **6. What should an SDET test?**
+
+These are important stored procedure exception-handling test scenarios.
+
+| Test scenario         | Expected result                 |
+| --------------------- | ------------------------------- |
+| Valid input           | Procedure executes successfully |
+| Invalid input         | Appropriate error handling      |
+| NULL input            | NULL handled correctly          |
+| Duplicate record      | Duplicate error handled         |
+| Foreign key violation | Constraint error handled        |
+| NOT FOUND             | No-data condition handled       |
+| SQL exception         | Correct handler executes        |
+| EXIT handler          | Procedure exits as expected     |
+| CONTINUE handler      | Execution continues as expected |
+
+## **7. Important: How to test exceptions**
+
+As an SDET, don't just verify that the procedure executes.
+
+Verify:
+
+1. Whether the correct exception is captured.
+2. Whether the correct error message is returned.
+3. Whether execution continues or exits as expected.
+4. Whether incorrect data was inserted or updated.
+5. Whether transaction rollback happens when required.
+
+**Remember:**
+
+- `DECLARE HANDLER` → Handles exceptions.
+- `EXIT` → Exits the block.
+- `CONTINUE` → Continues execution.
+- `SQLEXCEPTION` → Handles SQL errors.
+- `NOT FOUND` → Handles missing data.
+
+**Next important topic:** `SIGNAL` and `RESIGNAL` – how stored procedures generate and rethrow custom errors.
