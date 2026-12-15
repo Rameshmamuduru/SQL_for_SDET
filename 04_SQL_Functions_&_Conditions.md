@@ -77,14 +77,19 @@ FROM Employees;
 
 String functions manipulate and retrieve information from text values.
 
-| Function | Purpose |
-|---|---|
-| CONCAT() | Joins strings |
-| LENGTH() | Returns string length in bytes |
-| CHAR_LENGTH() | Returns number of characters |
-| UPPER() | Converts text to uppercase |
-| LOWER() | Converts text to lowercase |
-| SUBSTRING() | Extracts part of a string |
+Function	Purpose	Database testing usage
+CONCAT()	Combines strings	Validate full names
+LENGTH()	Returns string length in bytes	Validate stored string size
+CHAR_LENGTH()	Returns number of characters	Validate character count
+UPPER()	Converts to uppercase	Validate case conversion
+LOWER()	Converts to lowercase	Validate normalized email
+SUBSTRING()	Extracts part of a string	Validate partial IDs
+TRIM()	Removes leading/trailing spaces	Validate unwanted spaces
+REPLACE()	Replaces specified text	Validate data correction
+LEFT()	Extracts characters from left	Validate prefixes
+RIGHT()	Extracts characters from right	Validate suffixes
+LOCATE()	Finds substring position	Validate character occurrence
+REVERSE()	Reverses a string	Specialized string checks
 
 ### 2.1 CONCAT()
 
