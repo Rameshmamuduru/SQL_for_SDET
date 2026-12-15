@@ -93,6 +93,26 @@ SELECT
     END AS premium_category
 FROM policies;
 ```
+## CTE
+CTE stands for Common Table Expression.
+A CTE is a temporary named result set that you define using the WITH keyword and use inside a SQL statement.
+```sql
+WITH rs1 AS (SELECT customer_id FROM policies
+WHERE policy_status = 'Active'),
+rs2 AS (SELECT customer_id FROM policies
+WHERE policy_status = 'Pending')
+
+
+
+
+SELECT * FROM rs1
+
+UNION ALL
+
+SELECT * FROM rs2;
+```
+
+
 
 
 
