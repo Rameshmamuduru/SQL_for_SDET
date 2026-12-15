@@ -119,6 +119,51 @@ Serializable is the strictest transaction isolation level. It makes concurrent t
 | 3   | Repeatable Read  | `SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ;`  |
 | 4   | Serializable     | `SET SESSION TRANSACTION ISOLATION LEVEL SERIALIZABLE;`     |
 
+## Locking
+Locking is a mechanism MySQL uses to control access to data when multiple transactions work on the same records.
+
+**A. Shared Lock (S Lock)**
+Meaning: Allows multiple transactions to read the same row, but prevents conflicting updates while the shared lock is held.
+```sql
+START TRANSACTION;
+
+SELECT *
+FROM policies
+WHERE policy_id = 1001
+FOR SHARE;
+
+COMMIT;
+```
+**B. Exclusive Lock (X Lock)**
+Meaning: Allows a transaction to modify a row while preventing other transactions from acquiring conflicting locks on that row.
+```sql
+START TRANSACTION;
+
+SELECT *
+FROM policies
+WHERE policy_id = 1001
+FOR UPDATE;
+
+UPDATE policies
+SET premium_amount = 15000
+WHERE policy_id = 1001;
+
+COMMIT;
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
