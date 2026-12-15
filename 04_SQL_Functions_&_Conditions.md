@@ -76,7 +76,7 @@ FROM Employees;
 # 2. String Functions
 
 String functions manipulate and retrieve information from text values.
-
+``` Table
 Function	Purpose	Database testing usage
 CONCAT()	Combines strings	Validate full names
 LENGTH()	Returns string length in bytes	Validate stored string size
@@ -90,6 +90,7 @@ LEFT()	Extracts characters from left	Validate prefixes
 RIGHT()	Extracts characters from right	Validate suffixes
 LOCATE()	Finds substring position	Validate character occurrence
 REVERSE()	Reverses a string	Specialized string checks
+```
 
 ### 2.1 CONCAT()
 
